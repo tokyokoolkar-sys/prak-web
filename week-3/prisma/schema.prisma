@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Kategori {
+  Energy
+  Environment
+  Campus
+}
+
+model Item {
+  id           Int      @id @default(autoincrement())
+  title        String
+  category     Kategori
+  image        String?
+  description  String
+  availability Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

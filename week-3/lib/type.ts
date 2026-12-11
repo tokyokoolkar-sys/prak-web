@@ -4,7 +4,7 @@ export interface Item {
     id: number;
     title: string;
     category: category;
-    image?: string;
+    image?: string | null;
     description: string;
     availability: boolean;
 }

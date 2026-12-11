@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /home/claude/prak-web/week-3
+
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > GET 200 untuk item yang ada 103ms
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > GET 404 untuk item yang tidak ada 5ms
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > PATCH 200 mengubah judul dan menandai cache basi 10ms
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > PATCH 422 untuk judul kosong 2ms
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > DELETE 204, lalu GET 404 4ms
+ ✓ tests/api/item-id.test.ts > /api/v1/item/{id} > DELETE 404 untuk item yang tidak ada 2ms
+ ✓ tests/api/item.test.ts > GET dan POST /api/v1/item > GET 200 berisi satu item 111ms
+ ✓ tests/api/item.test.ts > GET dan POST /api/v1/item > GET 400 untuk category di luar enum 4ms
+ ✓ tests/api/item.test.ts > GET dan POST /api/v1/item > POST 201, header Location, dan cache ditandai basi 7ms
+ ✓ tests/api/item.test.ts > POST /api/v1/item menolak masukan salah > JSON rusak 4ms
+ ✓ tests/api/item.test.ts > POST /api/v1/item menolak masukan salah > judul kosong 2ms
+ ✓ tests/api/item.test.ts > POST /api/v1/item menolak masukan salah > kategori di luar pilihan 2ms
+stderr | tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila layanan membalas 503
+cuaca: status 503
+
+stderr | tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila format respons berubah
+cuaca: format respons berubah
+
+stderr | tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila waktu tunggu habis
+cuaca: gagal TimeoutError
+
+ ✓ tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > mengembalikan suhu dari respons valid 16ms
+ ✓ tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila layanan membalas 503 1ms
+ ✓ tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila format respons berubah 1ms
+ ✓ tests/eksternal/cuaca.test.ts > ambilCuaca dengan fetch tiruan > null bila waktu tunggu habis 1ms
+ ✓ tests/api/cuaca.test.ts > GET /api/v1/cuaca > 200 dan no-store bila data tersedia 17ms
+ ✓ tests/api/cuaca.test.ts > GET /api/v1/cuaca > 503 Problem Details bila layanan gagal 1ms
+
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  10:18:04
+   Duration  857ms (tests 54%, import 36%, transform 8%, worker 2%, environment 1%)
+

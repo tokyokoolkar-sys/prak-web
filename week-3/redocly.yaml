@@ -1,0 +1,8 @@
+# /api/v1/cuaca tidak menerima masukan, jadi tidak punya kasus 4xx;
+# server localhost memang sasaran praktikum.
+extends:
+  - recommended
+rules:
+  no-server-example.com: off
+  operation-4xx-response:
+    severity: off

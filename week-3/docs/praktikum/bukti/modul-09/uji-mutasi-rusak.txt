@@ -1,0 +1,6 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/api/item.test.ts > POST /api/v1/item menolak masukan salah > judul kosong
+ FAIL  tests/api/item.test.ts > POST /api/v1/item menolak masukan salah > kategori di luar pilihan
+AssertionError: expected 400 to be 422 // Object.is equality
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 16 passed (18)

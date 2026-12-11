@@ -1,0 +1,250 @@
+openapi: 3.1.0
+info:
+  title: Smart Campus Telemetry API
+  version: 0.2.0
+  description: API katalog node/perangkat Smart Campus dan suhu kampus dari Open-Meteo.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:3000
+    description: Pengembangan lokal
+tags:
+  - name: item
+    description: Node dan perangkat telemetri kampus
+  - name: cuaca
+    description: Data suhu dari layanan eksternal
+security: []
+paths:
+  /api/v1/item:
+    get:
+      tags: [item]
+      summary: Daftar item
+      operationId: daftarItem
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/Kategori"
+      responses:
+        "200":
+          description: Daftar item
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Item"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      tags: [item]
+      summary: Membuat item
+      operationId: buatItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MasukanItem"
+      responses:
+        "201":
+          description: Item dibuat
+          headers:
+            Location:
+              description: URL item baru
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+  /api/v1/item/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [item]
+      summary: Detail item
+      operationId: ambilItem
+      responses:
+        "200":
+          description: Item ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [item]
+      summary: Mengubah sebagian item
+      operationId: ubahItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MasukanItemPatch"
+      responses:
+        "200":
+          description: Item diperbarui
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+    delete:
+      tags: [item]
+      summary: Menghapus item
+      operationId: hapusItem
+      responses:
+        "204":
+          description: Item dihapus
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/cuaca:
+    get:
+      tags: [cuaca]
+      summary: Suhu terkini di sekitar kampus
+      operationId: ambilCuaca
+      responses:
+        "200":
+          description: Data suhu tersedia
+          headers:
+            Cache-Control:
+              description: Selalu no-store
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [suhuC, waktu]
+                properties:
+                  suhuC:
+                    type: number
+                    example: 31.2
+                  waktu:
+                    type: string
+                    example: "2026-12-11T09:45"
+        "503":
+          description: Layanan cuaca tidak dapat dihubungi
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Kategori:
+      type: string
+      enum: [Energy, Environment, Campus]
+    MasukanItem:
+      type: object
+      required: [title, category, description]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          $ref: "#/components/schemas/Kategori"
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+        image:
+          type: [string, "null"]
+          format: uri
+        availability:
+          type: boolean
+          default: true
+    MasukanItemPatch:
+      type: object
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        category:
+          $ref: "#/components/schemas/Kategori"
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+        image:
+          type: [string, "null"]
+          format: uri
+        availability:
+          type: boolean
+    Item:
+      allOf:
+        - $ref: "#/components/schemas/MasukanItem"
+        - type: object
+          required: [id, createdAt, updatedAt]
+          properties:
+            id:
+              type: integer
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        errors:
+          type: object
+  responses:
+    BadRequest:
+      description: Permintaan tidak valid
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: Item tidak ditemukan
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unprocessable:
+      description: Data tidak lolos validasi
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"

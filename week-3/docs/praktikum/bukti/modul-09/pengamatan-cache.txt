@@ -1,0 +1,15 @@
+# jam request | tampilan | judul item #6
+# 1. buka /katalog
+10:14:37 | Data diambil pukul 10.14.36 | Rerata Suhu
+# muat ulang 1
+10:14:39 | Data diambil pukul 10.14.36 | Rerata Suhu
+# muat ulang 2
+10:14:41 | Data diambil pukul 10.14.36 | Rerata Suhu
+# muat ulang 3
+10:14:43 | Data diambil pukul 10.14.36 | Rerata Suhu
+# 2. PATCH /api/v1/item/6
+HTTP/1.1 200 OK
+# 3. muat ulang pertama setelah PATCH
+10:14:48 | Data diambil pukul 10.14.36 | Rerata Suhu
+# 4. muat ulang kedua
+10:14:51 | Data diambil pukul 10.14.48 | Rerata Suhu (diperbarui)
